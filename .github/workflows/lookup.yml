@@ -1,0 +1,13 @@
+name: Lookup (read-only)
+on:
+  push:
+    branches: [lookup]
+jobs:
+  lookup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 lookup.py
+        env:
+          TEAMUP_KEY: ${{ secrets.TEAMUP_KEY }}
+          CALENDAR_KEY: ${{ secrets.CALENDAR_KEY }}
